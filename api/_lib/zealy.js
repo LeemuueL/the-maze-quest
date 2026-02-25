@@ -18,6 +18,11 @@ export async function zealyFetch(path, params = {}) {
 }
 
 export function envCategoryNames() {
+  // First try ZEALY_CATEGORIES JSON env var (Vercel-compatible, no hyphens)
+  if (process.env.ZEALY_CATEGORIES) {
+    try { return JSON.parse(process.env.ZEALY_CATEGORIES) } catch {}
+  }
+  // Fallback: individual ZEALY_CAT_<uuid> env vars (local dev)
   const map = {}
   for (const [k, v] of Object.entries(process.env)) {
     if (k.startsWith('ZEALY_CAT_')) {
