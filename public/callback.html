@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Maze — Connecting</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #040407;
+      color: #d4a853;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+    .card {
+      text-align: center;
+      border: 1px solid #3a3a1a;
+      padding: 40px 48px;
+      background: #08080e;
+      max-width: 360px;
+      width: 90%;
+    }
+    .eye {
+      font-size: 28px;
+      margin-bottom: 18px;
+      animation: breathe 2.5s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { opacity: .4; text-shadow: none; }
+      50%       { opacity: 1;  text-shadow: 0 0 20px #d4a853; }
+    }
+    .status { color: #8a6928; line-height: 1.8; margin-top: 10px; }
+    .ok  { color: #2ecc71; }
+    .err { color: #e74c3c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="eye">◈</div>
+    <div id="msg">The Oracle is verifying your identity…</div>
+    <div class="status" id="sub"></div>
+  </div>
+
+  <script>
+    const msg = document.getElementById('msg')
+    const sub = document.getElementById('sub')
+    const p   = new URLSearchParams(window.location.search)
+
+    function finish(type, payload) {
+      try {
+        window.opener?.postMessage({ type, ...payload }, window.location.origin)
+      } catch {}
+      setTimeout(() => window.close(), 1400)
+    }
+
+    if (p.get('error')) {
+      msg.textContent = 'Authorization denied.'
+      msg.className   = 'err'
+      sub.textContent = p.get('error_description') || ''
+      finish('TWITTER_AUTH_ERROR', { error: p.get('error') })
+    } else if (p.get('code') && p.get('state')) {
+      fetch(
+        '/api/auth/twitter/callback'
+          + '?code='  + encodeURIComponent(p.get('code'))
+          + '&state=' + encodeURIComponent(p.get('state'))
+      )
+        .then(r => r.json())
+        .then(data => {
+          if (data.handle) {
+            msg.textContent = '✦ Connected'
+            msg.className   = 'ok'
+            sub.textContent = data.handle
+            finish('TWITTER_AUTH', { handle: data.handle })
+          } else {
+            msg.textContent = 'Verification failed'
+            msg.className   = 'err'
+            sub.textContent = data.error || ''
+            finish('TWITTER_AUTH_ERROR', { error: data.error })
+          }
+        })
+        .catch(err => {
+          msg.textContent = 'Network error'
+          msg.className   = 'err'
+          finish('TWITTER_AUTH_ERROR', { error: err.message })
+        })
+    } else {
+      msg.textContent = 'Invalid callback.'
+      msg.className   = 'err'
+      finish('TWITTER_AUTH_ERROR', { error: 'missing_params' })
+    }
+  </script>
+</body>
+</html>
