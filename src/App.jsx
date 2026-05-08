@@ -12,10 +12,10 @@ const AIRDROP_SUPPLY= 100_000_000;   // 10%
 const AIRDROP_BROAD =  50_000_000;   // 5% — all participants
 
 const SOCIAL_LINKS = [
+  { icon: "◈", label: "About",       url: "/about", internal: true },
   { icon: "𝕏", label: "Twitter",     url: "https://x.com/themazequest" },
-  { icon: "◉", label: "Discord",     url: "https://discord.gg/Ag546v4Ja7" },
-  { icon: "⬡", label: "GitBook",     url: "https://www.gitbook.com/" },
-  { icon: "◈", label: "DexScreener", url: "https://dexscreener.com/solana" },
+  { icon: "⬡", label: "Discord",     url: "https://discord.gg/Ag546v4Ja7" },
+  { icon: "◉", label: "DexScreener", url: "https://dexscreener.com/solana" },
 ];
 const TALES = [
   { ep:"Fragment I",   title:"Echoes From The Past",  url:"https://paragraph.com/@the-maze/echoes-from-the-past" },
@@ -33,7 +33,7 @@ const STYLE = `
   --amber:#d4a853; --amber2:#8a6928; --amber3:#4a3a18;
   --ag1:rgba(212,168,83,0.14); --ag2:rgba(212,168,83,0.07); --ag3:rgba(212,168,83,0.03);
   --green:#2ecc71; --red:#e74c3c; --blue:#4a9eff;
-  --t1:#d0cbb0; --t2:#8a856e; --t3:#4a4638; --t4:#2a2820;
+  --t1:#d0cbb0; --t2:#9a957e; --t3:#5a5648; --t4:#3a3830;
   --white:#f0ead8;
   --fd:'Cinzel Decorative',serif;
   --fm:'Share Tech Mono',monospace;
@@ -58,24 +58,24 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .soc-link{
   display:flex;align-items:center;gap:6px;
   padding:6px 12px;border:1px solid var(--b1);background:transparent;
-  color:var(--t3);font-family:var(--fm);font-size:10px;letter-spacing:.12em;
+  color:var(--t3);font-family:var(--fm);font-size:13px;letter-spacing:.12em;
   text-decoration:none;transition:all .18s;cursor:pointer;
   text-transform:uppercase;
 }
 .soc-link:hover{color:var(--amber);border-color:var(--amber2);background:var(--ag2)}
-.soc-icon{font-size:12px}
+.soc-icon{font-size:15px}
 /* ── HEADER */
 .hdr{text-align:center;padding:44px 0 28px;position:relative}
 .hdr::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:44px;
   background:linear-gradient(to bottom,transparent,var(--amber))}
-.hdr-eye{font-size:26px;margin-bottom:14px;
+.hdr-eye{font-size:28px;margin-bottom:14px;
   filter:drop-shadow(0 0 14px rgba(212,168,83,.7));
   animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{0%,100%{filter:drop-shadow(0 0 8px rgba(212,168,83,.4))} 50%{filter:drop-shadow(0 0 28px rgba(212,168,83,.9))}}
-.hdr-logo{font-family:var(--fd);font-size:clamp(16px,3.2vw,32px);color:var(--amber);letter-spacing:.18em;
+.hdr-logo{font-family:var(--fd);font-size:clamp(18px,3.5vw,36px);color:var(--amber);letter-spacing:.18em;
   text-shadow:0 0 40px rgba(212,168,83,.35),0 0 80px rgba(212,168,83,.1);margin-bottom:8px}
-.hdr-tag{font-family:var(--fb);font-style:italic;color:var(--t3);font-size:13px;letter-spacing:.22em}
-.hdr-ca{margin-top:14px;font-size:9px;letter-spacing:.18em;color:var(--t3);text-transform:uppercase}
+.hdr-tag{font-family:var(--fb);font-style:italic;color:var(--t3);font-size:15px;letter-spacing:.22em}
+.hdr-ca{margin-top:14px;font-size:12px;letter-spacing:.18em;color:var(--t3);text-transform:uppercase}
 .hdr-ca a{color:var(--amber2);text-decoration:none;transition:color .15s}
 .hdr-ca a:hover{color:var(--amber)}
 /* ── BURN / AIRDROP BARS */
@@ -91,25 +91,25 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .tbar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(to right,var(--amber2),transparent)}
 .tbar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.tbar-label{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--t3)}
+.tbar-label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--t3)}
 .tbar-info{position:relative;display:inline-flex}
 .info-btn{
   width:16px;height:16px;border-radius:50%;border:1px solid var(--b2);background:var(--s2);
-  color:var(--t3);font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--t3);font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;
   transition:all .15s;font-style:italic;font-family:serif;
 }
 .info-btn:hover{border-color:var(--amber2);color:var(--amber)}
 .info-tooltip{
   position:absolute;bottom:calc(100% + 8px);right:0;
   background:var(--s2);border:1px solid var(--amber2);
-  padding:12px 14px;font-size:11px;color:var(--t2);line-height:1.7;
+  padding:12px 14px;font-size:14px;color:var(--t2);line-height:1.7;
   width:240px;z-index:200;pointer-events:none;opacity:0;transition:opacity .15s;
   font-family:var(--fm);letter-spacing:.03em;
 }
 .tbar-info:hover .info-tooltip{opacity:1}
 .tbar-nums{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
-.tbar-pct{font-family:var(--fd);font-size:18px;color:var(--amber)}
-.tbar-supply{font-size:10px;color:var(--t3);letter-spacing:.05em}
+.tbar-pct{font-family:var(--fd);font-size:20px;color:var(--amber)}
+.tbar-supply{font-size:13px;color:var(--t3);letter-spacing:.05em}
 .bar-track{height:4px;background:var(--b1);border-radius:2px;overflow:hidden}
 .bar-fill{height:100%;background:linear-gradient(to right,var(--amber2),var(--amber));
   transition:width .6s ease;border-radius:2px}
@@ -117,7 +117,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 /* ── TOP BAR */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .topbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.w-btn{font-family:var(--fm);font-size:10px;letter-spacing:.12em;padding:9px 20px;
+.w-btn{font-family:var(--fm);font-size:13px;letter-spacing:.12em;padding:9px 20px;
   border:1px solid var(--amber2);background:transparent;color:var(--amber);
   cursor:pointer;transition:all .2s;text-transform:uppercase;white-space:nowrap}
 .w-btn:hover{background:var(--ag1);border-color:var(--amber);box-shadow:0 0 20px rgba(212,168,83,.12)}
@@ -126,16 +126,16 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .w-connected:hover{border-color:var(--b2)}
 .w-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);animation:pulse 2.5s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.w-addr{font-size:10px;color:var(--t2)}
-.w-pts{font-size:10px;color:var(--amber);padding-left:8px;border-left:1px solid var(--b1)}
+.w-addr{font-size:13px;color:var(--t2)}
+.w-pts{font-size:13px;color:var(--amber);padding-left:8px;border-left:1px solid var(--b1)}
 .tw-badge{display:flex;align-items:center;gap:7px;padding:7px 12px;
-  border:1px solid var(--b1);background:var(--s1);font-size:10px;color:var(--t3);
+  border:1px solid var(--b1);background:var(--s1);font-size:13px;color:var(--t3);
   cursor:default;}
 .tw-badge.connected{border-color:rgba(29,161,242,.3);color:#1da1f2}
 .tw-badge-btn{
   display:flex;align-items:center;gap:7px;padding:7px 12px;
   border:1px solid #1a3a4a;background:rgba(29,161,242,.06);
-  font-size:10px;color:#4a9eff;cursor:pointer;transition:all .15s;
+  font-size:13px;color:#4a9eff;cursor:pointer;transition:all .15s;
   font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase;
 }
 .tw-badge-btn:hover{background:rgba(29,161,242,.12);border-color:#1da1f2}
@@ -145,18 +145,18 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .stat{border:1px solid var(--b1);background:var(--s1);padding:16px;text-align:center;position:relative;overflow:hidden}
 .stat::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
   background:linear-gradient(to right,transparent,var(--b2),transparent)}
-.stat-val{font-family:var(--fd);font-size:20px;color:var(--amber);display:block;margin-bottom:4px}
-.stat-lbl{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
+.stat-val{font-family:var(--fd);font-size:22px;color:var(--amber);display:block;margin-bottom:4px}
+.stat-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
 /* ── NAV */
 .nav{display:flex;gap:2px;background:var(--s1);border:1px solid var(--b1);padding:3px;margin-bottom:22px;overflow-x:auto}
 .nav-btn{flex:1;min-width:max-content;background:none;border:none;color:var(--t3);
-  font-family:var(--fm);font-size:10px;letter-spacing:.13em;
+  font-family:var(--fm);font-size:13px;letter-spacing:.13em;
   padding:9px 12px;cursor:pointer;transition:all .2s;text-transform:uppercase;position:relative;white-space:nowrap}
 .nav-btn:hover{color:var(--t1)}
 .nav-btn.active{color:var(--amber);background:var(--ag3)}
 .nav-btn.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--amber)}
 /* ── SECTION TITLE */
-.sec-t{font-family:var(--fd);font-size:9px;letter-spacing:.3em;color:var(--amber2);
+.sec-t{font-family:var(--fd);font-size:12px;letter-spacing:.3em;color:var(--amber2);
   text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:12px}
 .sec-t::after{content:'';flex:1;height:1px;background:var(--b1)}
 /* ── QUEST CARDS */
@@ -171,59 +171,59 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .qcard.main-q:hover:not(.locked){border-color:var(--amber)}
 .qcard.main-q:hover:not(.locked)::before{background:var(--amber)}
 .qcard.locked{opacity:.35;cursor:not-allowed}
-.qtype{font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--t3);margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.qtype{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--t3);margin-bottom:5px;display:flex;align-items:center;gap:7px}
 .qtype.mt{color:var(--amber2)}
-.qtitle{font-family:var(--fb);font-size:16px;color:var(--white);margin-bottom:6px}
-.qdesc{font-size:11px;color:var(--t3);line-height:1.7;margin-bottom:12px}
+.qtitle{font-family:var(--fb);font-size:18px;color:var(--white);margin-bottom:6px}
+.qdesc{font-size:14px;color:var(--t3);line-height:1.7;margin-bottom:12px}
 .qfooter{display:flex;align-items:flex-end;justify-content:space-between}
-.qpts{font-size:10px;color:var(--amber)}
-.qstat{font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:3px 9px;border:1px solid}
+.qpts{font-size:13px;color:var(--amber)}
+.qstat{font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:3px 9px;border:1px solid}
 .qstat.s-open{color:var(--t3);border-color:var(--b1)}
 .qstat.s-zealy{color:var(--blue);border-color:rgba(74,158,255,.3)}
-.badge{display:inline-block;font-size:8px;letter-spacing:.1em;padding:2px 6px;
+.badge{display:inline-block;font-size:11px;letter-spacing:.1em;padding:2px 6px;
   background:var(--ag2);border:1px solid var(--amber2);color:var(--amber2);text-transform:uppercase}
 /* ── LEADERBOARD */
 .lb{border:1px solid var(--b1);background:var(--s1);overflow:hidden}
 .lb-head{display:grid;grid-template-columns:44px 1fr 70px 90px 120px;
   padding:9px 18px;border-bottom:1px solid var(--b1);
-  font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
 .lb-row{display:grid;grid-template-columns:44px 1fr 70px 90px 120px;
   padding:12px 18px;border-bottom:1px solid var(--b1);align-items:center;transition:background .15s}
 .lb-row:last-child{border-bottom:none}
 .lb-row:hover{background:var(--s2)}
 .lb-row.me{background:rgba(212,168,83,.04);border-left:2px solid var(--amber2)}
-.lb-rank{font-size:11px;color:var(--t3)} .lb-rank.top{color:var(--amber)}
-.lb-addr{font-size:10px;color:var(--t1)}
-.lb-num{font-size:10px;color:var(--t2);text-align:center}
-.lb-pts{font-size:11px;color:var(--amber);text-align:right}
-.lb-drop{font-size:9px;color:var(--green);text-align:right;letter-spacing:.05em}
-.lb-empty{padding:48px;text-align:center;color:var(--t3);font-size:11px;line-height:2}
+.lb-rank{font-size:14px;color:var(--t3)} .lb-rank.top{color:var(--amber)}
+.lb-addr{font-size:13px;color:var(--t1)}
+.lb-num{font-size:13px;color:var(--t2);text-align:center}
+.lb-pts{font-size:14px;color:var(--amber);text-align:right}
+.lb-drop{font-size:12px;color:var(--green);text-align:right;letter-spacing:.05em}
+.lb-empty{padding:48px;text-align:center;color:var(--t3);font-size:14px;line-height:2}
 /* ── AIRDROP LEGEND */
 .drop-legend{
   display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px
 }
 @media(max-width:600px){.drop-legend{grid-template-columns:1fr}}
 .drop-leg-card{border:1px solid var(--b1);background:var(--s1);padding:14px 16px}
-.drop-leg-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
-.drop-leg-val{font-size:12px;color:var(--green);margin-bottom:4px}
-.drop-leg-desc{font-size:10px;color:var(--t3);line-height:1.6}
+.drop-leg-title{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.drop-leg-val{font-size:15px;color:var(--green);margin-bottom:4px}
+.drop-leg-desc{font-size:13px;color:var(--t3);line-height:1.6}
 /* ── LORE */
 .lore-card{border:1px solid var(--b1);background:var(--s1);overflow:hidden;margin-bottom:10px;
   transition:border-color .2s}
 .lore-card:hover{border-color:var(--amber2)}
 .lore-inner{padding:22px 26px}
-.lore-ep{font-size:8px;letter-spacing:.28em;color:var(--amber2);text-transform:uppercase;margin-bottom:8px}
-.lore-title{font-family:var(--fd);font-size:13px;color:var(--white);margin-bottom:0}
+.lore-ep{font-size:11px;letter-spacing:.28em;color:var(--amber2);text-transform:uppercase;margin-bottom:8px}
+.lore-title{font-family:var(--fd);font-size:16px;color:var(--white);margin-bottom:0}
 .lore-footer{
   padding:12px 26px;border-top:1px solid var(--b1);background:var(--s2);
   display:flex;align-items:center;justify-content:space-between;
 }
 .lore-link{
-  font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber2);
+  font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber2);
   text-decoration:none;transition:color .15s;
 }
 .lore-link:hover{color:var(--amber)}
-.lore-arrow{color:var(--t3);font-size:10px}
+.lore-arrow{color:var(--t3);font-size:13px}
 /* ── MODAL */
 .overlay{position:fixed;inset:0;background:rgba(4,4,7,.9);backdrop-filter:blur(6px);
   z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;
@@ -238,11 +238,11 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .mx{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--t3);
   cursor:pointer;font-size:15px;transition:color .15s;padding:4px}
 .mx:hover{color:var(--amber)}
-.m-eye{font-size:9px;letter-spacing:.28em;color:var(--amber2);text-transform:uppercase;margin-bottom:9px}
-.m-title{font-family:var(--fd);font-size:15px;color:var(--amber);margin-bottom:12px;line-height:1.5}
-.m-desc{font-family:var(--fb);font-size:15px;color:var(--t1);line-height:1.85;margin-bottom:16px}
+.m-eye{font-size:12px;letter-spacing:.28em;color:var(--amber2);text-transform:uppercase;margin-bottom:9px}
+.m-title{font-family:var(--fd);font-size:17px;color:var(--amber);margin-bottom:12px;line-height:1.5}
+.m-desc{font-family:var(--fb);font-size:17px;color:var(--t1);line-height:1.85;margin-bottom:16px}
 /* BUTTONS */
-.sbtn{width:100%;font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+.sbtn{width:100%;font-family:var(--fm);font-size:13px;letter-spacing:.2em;text-transform:uppercase;
   padding:13px;background:var(--ag1);border:1px solid var(--amber);color:var(--amber);
   cursor:pointer;transition:all .2s}
 .sbtn:hover:not(:disabled){background:rgba(212,168,83,.22);box-shadow:0 0 24px rgba(212,168,83,.14)}
@@ -253,7 +253,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .wallets{display:flex;flex-direction:column;gap:7px;margin-top:8px}
 .woption{display:flex;align-items:center;gap:12px;padding:12px 16px;
   border:1px solid var(--b1);background:var(--bg);cursor:pointer;transition:all .2s;
-  font-family:var(--fm);font-size:11px;color:var(--t1);letter-spacing:.05em;text-align:left;width:100%}
+  font-family:var(--fm);font-size:14px;color:var(--t1);letter-spacing:.05em;text-align:left;width:100%}
 .woption:hover{border-color:var(--amber2);background:var(--ag1);color:var(--amber)}
 /* SPINNER */
 .spinner{width:28px;height:28px;border:1px solid var(--b2);border-top-color:var(--amber);
@@ -264,7 +264,7 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
 .div{height:1px;background:linear-gradient(to right,transparent,var(--b1),transparent);margin:22px 0}
 /* TOAST */
 .toast{position:fixed;bottom:24px;right:24px;background:var(--s1);border:1px solid var(--amber);
-  padding:11px 18px;font-size:10px;color:var(--amber);letter-spacing:.1em;z-index:600;
+  padding:11px 18px;font-size:13px;color:var(--amber);letter-spacing:.1em;z-index:600;
   animation:toastin .28s ease;box-shadow:0 0 28px rgba(212,168,83,.14);max-width:300px}
 @keyframes toastin{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
 /* SKELETON PULSE */
@@ -279,16 +279,16 @@ body{background:var(--bg);color:var(--t1);font-family:var(--fm);min-height:100vh
   background:linear-gradient(to right,transparent,var(--amber),transparent)}
 .zealy-hdr{display:flex;align-items:center;justify-content:space-between;
   padding:11px 18px;border-bottom:1px solid var(--b1);flex-shrink:0}
-.zealy-hdr-title{font-size:10px;color:var(--amber);letter-spacing:.16em;text-transform:uppercase;
+.zealy-hdr-title{font-size:13px;color:var(--amber);letter-spacing:.16em;text-transform:uppercase;
   display:flex;align-items:center;gap:8px}
 .zealy-iframe{flex:1;border:none;background:var(--bg)}
 .zealy-foot{padding:8px 18px;border-top:1px solid var(--b1);flex-shrink:0;
-  font-size:9px;color:var(--t3);letter-spacing:.07em;text-align:center;line-height:1.8}
+  font-size:12px;color:var(--t3);letter-spacing:.07em;text-align:center;line-height:1.8}
 .zealy-foot a{color:var(--amber2);text-decoration:none;transition:color .15s}
 .zealy-foot a:hover{color:var(--amber)}
 /* UTILS */
 .tc{text-align:center} .cd{color:var(--t3)} .ca{color:var(--amber)} .cg{color:var(--green)}
-.s10{font-size:10px} .s9{font-size:9px} .ls{letter-spacing:.1em}
+.s10{font-size:13px} .s9{font-size:12px} .ls{letter-spacing:.1em}
 .mt8{margin-top:8px} .mt12{margin-top:12px} .mt16{margin-top:16px}
 .mb8{margin-bottom:8px} .mb12{margin-bottom:12px} .mb16{margin-bottom:16px}
 .flex{display:flex} .fc{display:flex;flex-direction:column} .ai{align-items:center} .jb{justify-content:space-between} .g8{gap:8px}
@@ -386,11 +386,11 @@ export default function MazeQuest() {
     toastRef.current = setTimeout(() => setToast(null), ms);
   }
 
-  // ── Fetch Zealy leaderboard (top 50)
+  // ── Fetch Zealy leaderboard (top 200)
   async function loadLB() {
     setLbLoading(true);
     try {
-      const res = await fetch("/api/zealy/leaderboard?limit=50&page=1");
+      const res = await fetch("/api/zealy/leaderboard?limit=200&page=1");
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data.data)) {
@@ -536,12 +536,36 @@ export default function MazeQuest() {
   const userRank   = zealyUser?.rank || myRank || null;
 
   // ── Airdrop estimate from leaderboard data
+  // Tier 1: 50M split by XP among ALL participants
+  // Tier 2: 50M for Top 100 — 1st place = 0.5% of total supply (5M tokens),
+  //         remaining 45M distributed progressively by rank (higher rank = more)
+  const TIER2_POOL   = 50_000_000;  // 5% of 1B
+  const TIER2_FIRST  = 5_000_000;   // 0.5% of supply for rank #1
+  const TIER2_REST   = TIER2_POOL - TIER2_FIRST; // 45M split among rank 2-100
+  const TIER2_SLOTS  = 100;
+
+  // Progressive weights for ranks 2-100: rank 2 gets most, rank 100 gets least
+  const tier2Weights = (() => {
+    const w = [];
+    for (let r = 2; r <= TIER2_SLOTS; r++) w.push(TIER2_SLOTS + 1 - r); // 99,98,...,1
+    const sum = w.reduce((a, b) => a + b, 0);
+    return w.map(v => v / sum);
+  })();
+
+  function getTier2Drop(rank) {
+    if (rank < 1 || rank > TIER2_SLOTS) return 0;
+    if (rank === 1) return TIER2_FIRST;
+    return Math.floor(TIER2_REST * tier2Weights[rank - 2]);
+  }
+
   const totalLbPts = lb.reduce((s, x) => s + x.pts, 0);
   const myLbEntry  = lb.find(x => wallet && (
     x.addr === wallet || x.addr?.toLowerCase() === wallet?.toLowerCase()
   ));
+  const myLbRank   = myLbEntry ? lb.indexOf(myLbEntry) + 1 : null;
   const broadDrop  = myLbEntry && totalLbPts > 0
     ? Math.floor((myLbEntry.pts / totalLbPts) * AIRDROP_BROAD) : 0;
+  const myTier2    = myLbRank ? getTier2Drop(myLbRank) : 0;
 
   // ── Quest card renderer
   function QuestCard({ q, categoryName }) {
@@ -600,7 +624,9 @@ export default function MazeQuest() {
         {/* SOCIAL BAR */}
         <div className="social-bar">
           {SOCIAL_LINKS.map(s => (
-            <a key={s.label} className="soc-link" href={s.url} target="_blank" rel="noopener noreferrer" title={s.label}>
+            <a key={s.label} className="soc-link" href={s.url}
+              {...(s.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              title={s.label}>
               <span className="soc-icon">{s.icon}</span>
               <span>{s.label}</span>
             </a>
@@ -770,20 +796,20 @@ export default function MazeQuest() {
           <div>
             <div className="drop-legend">
               <div className="drop-leg-card">
-                <div className="drop-leg-title">⬡ Side Quest Airdrop — 50M tokens</div>
+                <div className="drop-leg-title">⬡ Tier 1 — All Participants — 50M tokens</div>
                 <div className="drop-leg-val">5% of supply</div>
                 <div className="drop-leg-desc">
-                  Distributed proportionally by XP among all participants who completed at least all Side Quests.{" "}
+                  Distributed proportionally by XP among all quest participants.{" "}
                   {totalParticipants > 0
                     ? `${totalParticipants.toLocaleString()} members currently in the community.`
                     : ""}
                 </div>
               </div>
               <div className="drop-leg-card">
-                <div className="drop-leg-title">◈ Top 100 Airdrop — 50M tokens</div>
+                <div className="drop-leg-title">◈ Tier 2 — Top 100 — 50M tokens</div>
                 <div className="drop-leg-val">5% of supply</div>
                 <div className="drop-leg-desc">
-                  Reserved for the Top 100 on the leaderboard. Distributed progressively by rank — 1st place receives the highest share.
+                  Reserved for the Top 100 on the leaderboard. 1st place receives 0.5% of total supply (5M tokens). Remaining 45M distributed progressively by rank.
                 </div>
               </div>
             </div>
@@ -807,8 +833,11 @@ export default function MazeQuest() {
                   <span style={{ color: "var(--amber)" }}>Be the first wanderer to enter.</span>
                 </div>
               ) : (
-                lb.slice(0, 50).map((e, i) => {
-                  const estDrop = totalLbPts > 0 ? Math.floor((e.pts / totalLbPts) * AIRDROP_BROAD) : 0;
+                lb.slice(0, 200).map((e, i) => {
+                  const rank = i + 1;
+                  const tier1 = totalLbPts > 0 ? Math.floor((e.pts / totalLbPts) * AIRDROP_BROAD) : 0;
+                  const tier2 = getTier2Drop(rank);
+                  const estDrop = tier1 + tier2;
                   const isMe    = wallet && (
                     e.addr === wallet || e.addr?.toLowerCase() === wallet?.toLowerCase()
                   );
@@ -816,7 +845,7 @@ export default function MazeQuest() {
                   return (
                     <div key={e.addr || i} className={`lb-row${isMe ? " me" : ""}`}>
                       <span className={`lb-rank${i < 3 ? " top" : ""}`}>
-                        {i === 0 ? "◈" : i === 1 ? "▲" : i === 2 ? "▽" : i + 1}
+                        {i === 0 ? "◈" : i === 1 ? "▲" : i === 2 ? "▽" : rank}
                       </span>
                       <span className="lb-addr">
                         {e.handle && (
@@ -847,9 +876,22 @@ export default function MazeQuest() {
                     Your XP: <span style={{ color: "var(--amber)" }}>{userXP.toLocaleString()}</span>
                     {" · "}Rank: <span style={{ color: "var(--amber)" }}>{userRank || "—"}</span>
                     <br/>
-                    Est. Side Quest airdrop:{" "}
+                    Tier 1 (all participants):{" "}
                     <span style={{ color: "var(--green)", fontFamily: "var(--fd)", fontSize: 13 }}>
                       {broadDrop > 0 ? `≈${fmtN(broadDrop)}` : "—"}
+                    </span>{" "}tokens
+                    {myTier2 > 0 && (
+                      <>
+                        {" · "}Tier 2 (top 100):{" "}
+                        <span style={{ color: "var(--amber)", fontFamily: "var(--fd)", fontSize: 13 }}>
+                          ≈{fmtN(myTier2)}
+                        </span>{" "}tokens
+                      </>
+                    )}
+                    <br/>
+                    Total estimated:{" "}
+                    <span style={{ color: "var(--green)", fontFamily: "var(--fd)", fontSize: 14 }}>
+                      ≈{fmtN(broadDrop + myTier2)}
                     </span>{" "}tokens
                     <span style={{ color: "var(--t4)", marginLeft: 6 }}>· Final amount calculated at Maze completion.</span>
                   </>
